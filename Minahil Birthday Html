@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Princess ❤️</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at bottom, #050014, #3a003f);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+/* General text */
+h1 {
+    font-size: 3em;
+    margin-top: 30px;
+    color: #ffb6ff;
+    text-shadow: 0 0 20px #ff4dff, 0 0 40px #ff00ff;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 15px #ff4dff; }
+    to { text-shadow: 0 0 40px #ff00ff; }
+}
+p {
+    font-size: 1.2em;
+    margin: 20px auto;
+    line-height: 1.8;
+    width: 80%;
+    color: #ffe6ff;
+    animation: fadeInText 2s;
+}
+@keyframes fadeInText {
+    from { opacity: 0; transform: scale(0.9);}
+    to { opacity: 1; transform: scale(1);}
+}
+
+/* Next button */
+.btn {
+    margin-top: 30px;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 30px;
+    background: #ff4dff;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4dff;
+    transition: 0.3s;
+}
+.btn:hover {
+    transform: scale(1.1);
+    background: #ff00ff;
+}
+
+/* Heart animation */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+/* Sparkle name trail */
+.sparkle-trail {
+    position: absolute;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ff69b4;
+    text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493, 0 0 30px #ff00ff;
+    pointer-events: none;
+    animation: sparkleMove 2s linear infinite;
+}
+@keyframes sparkleMove {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-200px); opacity: 0; }
+}
+
+/* Cake */
+.cake {
+    position: relative;
+    margin: 20px auto;
+    width: 180px;
+    height: 100px;
+}
+.cake .layer {
+    width: 180px;
+    height: 50px;
+    background: #ff4dff;
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    box-shadow: 0 0 10px #ff00ff;
+}
+.cake .candle {
+    width: 10px;
+    height: 30px;
+    background: yellow;
+    position: absolute;
+    top: -30px;
+    border-radius: 2px;
+}
+.cake .flame {
+    width: 10px;
+    height: 15px;
+    background: orange;
+    position: absolute;
+    top: -15px;
+    left: 0;
+    border-radius: 50%;
+    animation: flameAnim 0.5s infinite alternate;
+}
+@keyframes flameAnim {
+    0% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1.5); opacity: 0.7; }
+}
+
+/* Smoke */
+.smoke {
+    position: absolute;
+    width: 6px;
+    height: 20px;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.6), rgba(255,255,255,0));
+    top: -40px;
+    left: 2px;
+    border-radius: 50%;
+    animation: rise 2s linear infinite;
+    opacity: 0.7;
+}
+@keyframes rise {
+    0% { transform: translateY(0) scaleX(1); opacity: 0.7; }
+    50% { transform: translateY(-30px) scaleX(1.2); opacity: 0.5; }
+    100% { transform: translateY(-60px) scaleX(1.5); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explode 1s linear forwards;
+}
+@keyframes explode {
+    0% { transform: scale(0.5) translate(0,0); opacity:1;}
+    100% { transform: scale(2) translate(var(--x), var(--y)); opacity:0;}
+}
+
+/* Pages */
+.page {
+    display: none;
+    animation: fadeInPage 1s ease;
+}
+.page.active {
+    display: block;
+}
+@keyframes fadeInPage {
+    from { opacity: 0; transform: scale(0.95);}
+    to { opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+<body>
+
+<!-- Name sparkle trail -->
+<div id="sparkleTrail"></div>
+
+<!-- Pages Container -->
+<div id="pages">
+
+<!-- Page 1 -->
+<div class="page active">
+    <h1>🎂 Happy Birthday My Princess 👑</h1>
+    <div class="cake">
+        <div class="layer"></div>
+        <div class="candle" style="left:30px;"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle" style="left:70px;"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle" style="left:110px;"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle" style="left:150px;"><div class="flame"></div><div class="smoke"></div></div>
+    </div>
+    <p>Hafiza, you are my dream come true 💖</p>
+    <p>Your smile lights up my world 🌙✨</p>
+    <button class="btn" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page">
+    <h1>✨ You Are My Princess ✨</h1>
+    <p>Your kindness makes my heart full ❤️</p>
+    <p>Every moment with you feels magical 💫</p>
+    <button class="btn" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 3 -->
+<div class="page">
+    <h1>💖 Forever Yours 💖</h1>
+    <p>I love the way you care for me 🌸</p>
+    <p>Your laughter is my favorite sound 🎶</p>
+    <button class="btn" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 4 -->
+<div class="page">
+    <h1>🌹 My Heart Belongs to You 🌹</h1>
+    <p>You are my safe place 🏡❤️</p>
+    <p>My happiness begins with your smile 😊</p>
+    <button class="btn" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 5 -->
+<div class="page">
+    <h1>💞 Endless Love 💞</h1>
+    <p>Your love makes my soul shine ✨</p>
+    <p>I cherish every moment we spend together 🥰</p>
+    <button class="btn" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 6 -->
+<div class="page">
+    <h1>🌟 My Only One 🌟</h1>
+    <p>You make ordinary days extraordinary 💖</p>
+    <p>Being with you is a dream come true 🌙</p>
+    <button class="btn" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 7 -->
+<div class="page">
+    <h1>💝 My Forever Love 💝</h1>
+    <p>Your hugs are my home 🤗❤️</p>
+    <p>Your eyes are my guiding stars ✨🌌</p>
+    <button class="btn" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 8 -->
+<div class="page">
+    <h1>🌸 My Beautiful Hafiza 🌸</h1>
+    <p>Your heart is pure magic 💖</p>
+    <p>You make life so sweet 🍯💫</p>
+    <button class="btn" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 9 -->
+<div class="page">
+    <h1>💍 My Princess Forever 💍</h1>
+    <p>Every day I love you more than yesterday ❤️</p>
+    <p>You are my reason for everything 🌟</p>
+    <button class="btn" onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- Page 10 (Last) -->
+<div class="page">
+    <h1>🎆 Forever Together 🎆</h1>
+    <div class="cake">
+        <div class="layer"></div>
+        <div class="candle" style="left:30px;"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle" style="left:70px;"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle" style="left:110px;"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle" style="left:150px;"><div class="flame"></div><div class="smoke"></div></div>
+    </div>
+    <p>Hafiza Minahil Fatima, you are my everything 💖</p>
+    <p>Happy Birthday! I promise to love you forever ❤️🎂</p>
+</div>
+
+</div>
+
+<!-- Background music -->
+<audio id="music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Page navigation
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+function nextPage(){
+    pages[currentPage].classList.remove('active');
+    currentPage++;
+    if(currentPage >= pages.length) currentPage = pages.length - 1;
+    pages[currentPage].classList.add('active');
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+// Sparkle trail
+function sparkleTrail() {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle-trail");
+    sparkle.innerHTML = "✨ Hafiza Minahil Fatima ✨";
+    sparkle.style.left = Math.random() * window.innerWidth + "px";
+    sparkle.style.top = (window.innerHeight - 50) + "px";
+    document.body.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 2000);
+}
+setInterval(sparkleTrail, 500);
+
+// Colorful fireworks
+function createFirework() {
+    const colors = ['#ff69b4','#ff00ff','#00ffff','#ffff00','#ff4500'];
+    for(let i=0;i<15;i++){
+        const fw = document.createElement("div");
+        fw.classList.add("firework");
+        fw.style.background = colors[Math.floor(Math.random()*colors.length)];
+        fw.style.left = (Math.random() * window.innerWidth) + "px";
+        fw.style.top = (Math.random() * window.innerHeight/2) + "px";
+        fw.style.setProperty('--x', (Math.random()*400 - 200) + "px");
+        fw.style.setProperty('--y', (Math.random()*400 - 200) + "px");
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+    }
+}
+setInterval(createFirework, 1500);
+</script>
+
+</body>
+</html>
